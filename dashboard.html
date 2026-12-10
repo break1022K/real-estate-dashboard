@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>부동산 대시보드</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="dash-page">
+  <!-- 상단 바 -->
+  <header class="topbar">
+    <a href="index.html" class="logo">부동산<span>대시보드</span></a>
+    <form class="mini-search" action="dashboard.html" method="get">
+      <input type="search" name="q" placeholder="도로명 / 지번 / 산 번지 검색">
+      <button type="submit">검색</button>
+    </form>
+  </header>
+
+  <div class="dash">
+    <main class="dash-main">
+      <!-- 1행: 주소 + 핵심 지표 -->
+      <section class="summary">
+        <div class="addr">
+          <div class="addr-text">
+            <h1>망원 하늘채 아파트 <span class="tag gray">샘플</span></h1>
+            <p><span class="tag">도로명</span>서울 마포구 망원로 123</p>
+            <p><span class="tag gray">지번</span>서울 마포구 망원동 412-3</p>
+          </div>
+          <div class="addr-links">
+            <a class="map-btn naver" href="https://map.naver.com/p/search/%EC%84%9C%EC%9A%B8%20%EB%A7%88%ED%8F%AC%EA%B5%AC%20%EB%A7%9D%EC%9B%90%EB%A1%9C%20123" target="_blank" rel="noopener noreferrer">네이버지도 ↗</a>
+            <a class="map-btn kakao" href="https://map.kakao.com/?q=%EC%84%9C%EC%9A%B8%20%EB%A7%88%ED%8F%AC%EA%B5%AC%20%EB%A7%9D%EC%9B%90%EB%A1%9C%20123" target="_blank" rel="noopener noreferrer">카카오맵 ↗</a>
+          </div>
+        </div>
+        <div class="kpi-box">
+        <div class="kpi">
+          <div class="label">매매 최근가 (84㎡)</div>
+          <div class="value num">12.8<small>억</small></div>
+          <div class="delta up">▲ 2.4% 직전 대비</div>
+        </div>
+        <div class="kpi">
+          <div class="label">1년 변동률</div>
+          <div class="value num">+14.3<small>%</small></div>
+          <div class="delta up">▲ 11.2억 → 12.8억</div>
+        </div>
+        <div class="kpi">
+          <div class="label">유사 거래 (1km)</div>
+          <div class="value num">8<small>건</small></div>
+          <div class="delta">최근 12개월</div>
+        </div>
+        </div>
+      </section>
+
+      <!-- 2행: 2x2 카드 -->
+      <div class="quad">
+
+        <!-- ===== 실거래가 ===== -->
+        <section class="card period" id="trade">
+          <input type="radio" name="period" id="p-1y" checked>
+          <input type="radio" name="period" id="p-all">
+
+          <div class="card-head">
+            <h2>매매 실거래가<small class="c-1y">월별 · 최근 12개월</small><small class="c-all">연평균 · 준공 이후 전체</small></h2>
+            <div class="selects">
+              <div class="seg">
+                <label for="p-1y">최근 1년</label>
+                <label for="p-all">전체</label>
+              </div>
+              <select aria-label="전용면적">
+                <option>전용 84㎡</option><option>전용 59㎡</option><option>전용 114㎡</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="trade-panel">
+            <div class="chart-box c-1y">
+              <svg class="chart" viewBox="0 0 600 320" role="img" aria-label="월별 매매 실거래가 추이 (점에 마우스를 올리면 거래 정보 표시)">
+                <g class="grid">
+                  <line x1="40" x2="590" y1="236" y2="236"/>
+                  <line x1="40" x2="590" y1="128" y2="128"/>
+                  <line x1="40" x2="590" y1="20" y2="20"/>
+                  <line x1="40" x2="590" y1="290" y2="290" stroke="#c9d0d9"/>
+                </g>
+                <g class="axis">
+                  <text x="34" y="240" text-anchor="end">11억</text>
+                  <text x="34" y="132" text-anchor="end">12억</text>
+                  <text x="34" y="24" text-anchor="end">13억</text>
+                  <text x="40" y="308" text-anchor="middle">25.12</text>
+                  <text x="190" y="308" text-anchor="middle">26.03</text>
+                  <text x="340" y="308" text-anchor="middle">26.06</text>
+                  <text x="490" y="308" text-anchor="middle">26.09</text>
+                  <text x="580" y="308" text-anchor="middle">26.11</text>
+                </g>
+                <path class="area" d="M40,214.4 L90,236 L140,192.8 L190,171.2 L240,182 L290,138.8 L340,117.2 L390,128 L440,84.8 L490,63.2 L540,74 L590,41.6 L590,290 L40,290 Z"/>
+                <path class="line" d="M40,214.4 L90,236 L140,192.8 L190,171.2 L240,182 L290,138.8 L340,117.2 L390,128 L440,84.8 L490,63.2 L540,74 L590,41.6"/>
+                <circle class="dot" cx="590" cy="41.6" r="5"/>
+                <text class="lbl" x="580" y="29.6" text-anchor="end">12.8억</text>
+                <!-- 마우스 오버 툴팁 -->
+                <g class="hover-pt" tabindex="0">
+                  <rect class="hit" x="15" y="10" width="50" height="280"/>
+                  <line class="cross" x1="40" x2="40" y1="10" y2="290"/>
+                  <circle class="hdot" cx="40" cy="214.4" r="5"/>
+                  <g class="tip">
+                    <rect x="26" y="156.4" width="176" height="46" rx="6"/>
+                    <text x="36" y="175.4"><tspan class="t1">11.2억</tspan> · 2025.12.06</text>
+                    <text class="t2" x="36" y="192.4">104동 9층 · 84.97㎡ · 중개</text>
+                  </g>
+                </g>
+                <g class="hover-pt" tabindex="0">
+                  <rect class="hit" x="65" y="10" width="50" height="280"/>
+                  <line class="cross" x1="90" x2="90" y1="10" y2="290"/>
+                  <circle class="hdot" cx="90" cy="236" r="5"/>
+                  <g class="tip">
+                    <rect x="76" y="178" width="176" height="46" rx="6"/>
+                    <text x="86" y="197"><tspan class="t1">11.0억</tspan> · 2026.01.15</text>
+                    <text class="t2" x="86" y="214">101동 2층 · 84.97㎡ · 중개</text>
+                  </g>
+                </g>
+                <g class="hover-pt" tabindex="0">
+                  <rect class="hit" x="115" y="10" width="50" height="280"/>
+                  <line class="cross" x1="140" x2="140" y1="10" y2="290"/>
+                  <circle class="hdot" cx="140" cy="192.8" r="5"/>
+                  <g class="tip">
+                    <rect x="52" y="134.8" width="176" height="46" rx="6"/>
+                    <text x="62" y="153.8"><tspan class="t1">11.4억</tspan> · 2026.02.20</text>
+                    <text class="t2" x="62" y="170.8">103동 12층 · 84.97㎡ · 중개</text>
+                  </g>
+                </g>
+                <g class="hover-pt" tabindex="0">
+                  <rect class="hit" x="165" y="10" width="50" height="280"/>
+                  <line class="cross" x1="190" x2="190" y1="10" y2="290"/>
+                  <circle class="hdot" cx="190" cy="171.2" r="5"/>
+                  <g class="tip">
+                    <rect x="102" y="113.2" width="176" height="46" rx="6"/>
+                    <text x="112" y="132.2"><tspan class="t1">11.6억</tspan> · 2026.03.08</text>
+                    <text class="t2" x="112" y="149.2">105동 15층 · 84.97㎡ · 중개</text>
+                  </g>
+                </g>
+                <g class="hover-pt" tabindex="0">
+                  <rect class="hit" x="215" y="10" width="50" height="280"/>
+                  <line class="cross" x1="240" x2="240" y1="10" y2="290"/>
+                  <circle class="hdot" cx="240" cy="182" r="5"/>
+                  <g class="tip">
+                    <rect x="152" y="124" width="176" height="46" rx="6"/>
+                    <text x="162" y="143"><tspan class="t1">11.5억</tspan> · 2026.04.25</text>
+                    <text class="t2" x="162" y="160">102동 6층 · 84.97㎡ · 직거래</text>
+                  </g>
+                </g>
+                <g class="hover-pt" tabindex="0">
+                  <rect class="hit" x="265" y="10" width="50" height="280"/>
+                  <line class="cross" x1="290" x2="290" y1="10" y2="290"/>
+                  <circle class="hdot" cx="290" cy="138.8" r="5"/>
+                  <g class="tip">
+                    <rect x="202" y="80.8" width="176" height="46" rx="6"/>
+                    <text x="212" y="99.8"><tspan class="t1">11.9억</tspan> · 2026.05.11</text>
+                    <text class="t2" x="212" y="116.8">104동 17층 · 84.97㎡ · 중개</text>
+                  </g>
+                </g>
+                <g class="hover-pt" tabindex="0">
+                  <rect class="hit" x="315" y="10" width="50" height="280"/>
+                  <line class="cross" x1="340" x2="340" y1="10" y2="290"/>
+                  <circle class="hdot" cx="340" cy="117.2" r="5"/>
+                  <g class="tip">
+                    <rect x="252" y="59.2" width="176" height="46" rx="6"/>
+                    <text x="262" y="78.2"><tspan class="t1">12.1억</tspan> · 2026.06.14</text>
+                    <text class="t2" x="262" y="95.2">102동 9층 · 84.97㎡ · 중개</text>
+                  </g>
+                </g>
+                <g class="hover-pt" tabindex="0">
+                  <rect class="hit" x="365" y="10" width="50" height="280"/>
+                  <line class="cross" x1="390" x2="390" y1="10" y2="290"/>
+                  <circle class="hdot" cx="390" cy="128" r="5"/>
+                  <g class="tip">
+                    <rect x="302" y="70" width="176" height="46" rx="6"/>
+                    <text x="312" y="89"><tspan class="t1">12.0억</tspan> · 2026.07.02</text>
+                    <text class="t2" x="312" y="106">101동 8층 · 84.97㎡ · 중개</text>
+                  </g>
+                </g>
+                <g class="hover-pt" tabindex="0">
+                  <rect class="hit" x="415" y="10" width="50" height="280"/>
+                  <line class="cross" x1="440" x2="440" y1="10" y2="290"/>
+                  <circle class="hdot" cx="440" cy="84.8" r="5"/>
+                  <g class="tip">
+                    <rect x="352" y="26.8" width="176" height="46" rx="6"/>
+                    <text x="362" y="45.8"><tspan class="t1">12.4억</tspan> · 2026.08.09</text>
+                    <text class="t2" x="362" y="62.8">103동 3층 · 84.97㎡ · 직거래</text>
+                  </g>
+                </g>
+                <g class="hover-pt" tabindex="0">
+                  <rect class="hit" x="465" y="10" width="50" height="280"/>
+                  <line class="cross" x1="490" x2="490" y1="10" y2="290"/>
+                  <circle class="hdot" cx="490" cy="63.2" r="5"/>
+                  <g class="tip">
+                    <rect x="402" y="5.2" width="176" height="46" rx="6"/>
+                    <text x="412" y="24.2"><tspan class="t1">12.6억</tspan> · 2026.09.21</text>
+                    <text class="t2" x="412" y="41.2">101동 11층 · 84.97㎡ · 중개</text>
+                  </g>
+                </g>
+                <g class="hover-pt" tabindex="0">
+                  <rect class="hit" x="515" y="10" width="50" height="280"/>
+                  <line class="cross" x1="540" x2="540" y1="10" y2="290"/>
+                  <circle class="hdot" cx="540" cy="74" r="5"/>
+                  <g class="tip">
+                    <rect x="378" y="16" width="176" height="46" rx="6"/>
+                    <text x="388" y="35"><tspan class="t1">12.5억</tspan> · 2026.10.03</text>
+                    <text class="t2" x="388" y="52">105동 7층 · 84.97㎡ · 중개</text>
+                  </g>
+                </g>
+                <g class="hover-pt" tabindex="0">
+                  <rect class="hit" x="565" y="10" width="50" height="280"/>
+                  <line class="cross" x1="590" x2="590" y1="10" y2="290"/>
+                  <circle class="hdot" cx="590" cy="41.6" r="5"/>
+                  <g class="tip">
+                    <rect x="428" y="53.6" width="176" height="46" rx="6"/>
+                    <text x="438" y="72.6"><tspan class="t1">12.8억</tspan> · 2026.11.18</text>
+                    <text class="t2" x="438" y="89.6">102동 14층 · 84.97㎡ · 중개</text>
+                  </g>
+                </g>
+              </svg>
+            </div>
+            <div class="chart-box c-all">
+              <svg class="chart" viewBox="0 0 600 320" role="img" aria-label="준공 이후 연도별 평균 매매가 추이 (점에 마우스를 올리면 정보 표시)">
+                <g class="grid">
+                  <line x1="40" x2="590" y1="290" y2="290"/>
+                  <line x1="40" x2="590" y1="155" y2="155"/>
+                  <line x1="40" x2="590" y1="20" y2="20"/>
+                </g>
+                <g class="axis">
+                  <text x="34" y="294" text-anchor="end">5억</text>
+                  <text x="34" y="159" text-anchor="end">10억</text>
+                  <text x="34" y="24" text-anchor="end">15억</text>
+                  <text x="40" y="308" text-anchor="middle">2015</text>
+                  <text x="140" y="308" text-anchor="middle">2017</text>
+                  <text x="240" y="308" text-anchor="middle">2019</text>
+                  <text x="340" y="308" text-anchor="middle">2021</text>
+                  <text x="440" y="308" text-anchor="middle">2023</text>
+                  <text x="590" y="308" text-anchor="end">2026</text>
+                </g>
+                <line class="mark-line" x1="40" x2="40" y1="10" y2="290"/>
+                <text class="mark-txt" x="46" y="22">준공 2015.06</text>
+                <path class="area" d="M40,257.6 L90,241.4 L140,211.7 L190,165.8 L240,144.2 L290,87.5 L340,41.6 L390,76.7 L440,128 L490,119.9 L540,111.8 L590,90.2 L590,290 L40,290 Z"/>
+                <path class="line" d="M40,257.6 L90,241.4 L140,211.7 L190,165.8 L240,144.2 L290,87.5 L340,41.6 L390,76.7 L440,128 L490,119.9 L540,111.8 L590,90.2"/>
+                <circle class="dot" cx="340" cy="41.6" r="5"/>
+                <text class="lbl" x="340" y="29.6" text-anchor="middle">최고 14.2억</text>
+                <!-- 마우스 오버 툴팁 -->
+                <g class="hover-pt" tabindex="0">
+                  <rect class="hit" x="15" y="10" width="50" height="280"/>
+                  <line class="cross" x1="40" x2="40" y1="10" y2="290"/>
+                  <circle class="hdot" cx="40" cy="257.6" r="5"/>
+                  <g class="tip">
+                    <rect x="26" y="199.6" width="176" height="46" rx="6"/>
+                    <text x="36" y="218.6"><tspan class="t1">6.2억</tspan> · 2015년 평균</text>
+                    <text class="t2" x="36" y="235.6">거래 3건 · 최고 6.4억</text>
+                  </g>
+                </g>
+                <g class="hover-pt" tabindex="0">
+                  <rect class="hit" x="65" y="10" width="50" height="280"/>
+                  <line class="cross" x1="90" x2="90" y1="10" y2="290"/>
+                  <circle class="hdot" cx="90" cy="241.4" r="5"/>
+                  <g class="tip">
+                    <rect x="76" y="183.4" width="176" height="46" rx="6"/>
+                    <text x="86" y="202.4"><tspan class="t1">6.8억</tspan> · 2016년 평균</text>
+                    <text class="t2" x="86" y="219.4">거래 9건 · 최고 7.1억</text>
+                  </g>
+                </g>
+                <g class="hover-pt" tabindex="0">
+                  <rect class="hit" x="115" y="10" width="50" height="280"/>
+                  <line class="cross" x1="140" x2="140" y1="10" y2="290"/>
+                  <circle class="hdot" cx="140" cy="211.7" r="5"/>
+                  <g class="tip">
+                    <rect x="52" y="153.7" width="176" height="46" rx="6"/>
+                    <text x="62" y="172.7"><tspan class="t1">7.9억</tspan> · 2017년 평균</text>
+                    <text class="t2" x="62" y="189.7">거래 11건 · 최고 8.3억</text>
+                  </g>
+                </g>
+                <g class="hover-pt" tabindex="0">
+                  <rect class="hit" x="165" y="10" width="50" height="280"/>
+                  <line class="cross" x1="190" x2="190" y1="10" y2="290"/>
+                  <circle class="hdot" cx="190" cy="165.8" r="5"/>
+                  <g class="tip">
+                    <rect x="102" y="107.8" width="176" height="46" rx="6"/>
+                    <text x="112" y="126.8"><tspan class="t1">9.6억</tspan> · 2018년 평균</text>
+                    <text class="t2" x="112" y="143.8">거래 14건 · 최고 10.2억</text>
+                  </g>
+                </g>
+                <g class="hover-pt" tabindex="0">
+                  <rect class="hit" x="215" y="10" width="50" height="280"/>
+                  <line class="cross" x1="240" x2="240" y1="10" y2="290"/>
+                  <circle class="hdot" cx="240" cy="144.2" r="5"/>
+                  <g class="tip">
+                    <rect x="152" y="86.2" width="176" height="46" rx="6"/>
+                    <text x="162" y="105.2"><tspan class="t1">10.4억</tspan> · 2019년 평균</text>
+                    <text class="t2" x="162" y="122.2">거래 8건 · 최고 10.9억</text>
+                  </g>
+                </g>
+                <g class="hover-pt" tabindex="0">
+                  <rect class="hit" x="265" y="10" width="50" height="280"/>
+                  <line class="cross" x1="290" x2="290" y1="10" y2="290"/>
+                  <circle class="hdot" cx="290" cy="87.5" r="5"/>
+                  <g class="tip">
+                    <rect x="202" y="29.5" width="176" height="46" rx="6"/>
+                    <text x="212" y="48.5"><tspan class="t1">12.5억</tspan> · 2020년 평균</text>
+                    <text class="t2" x="212" y="65.5">거래 12건 · 최고 13.2억</text>
+                  </g>
+                </g>
+                <g class="hover-pt" tabindex="0">
+                  <rect class="hit" x="315" y="10" width="50" height="280"/>
+                  <line class="cross" x1="340" x2="340" y1="10" y2="290"/>
+                  <circle class="hdot" cx="340" cy="41.6" r="5"/>
+                  <g class="tip">
+                    <rect x="252" y="53.6" width="176" height="46" rx="6"/>
+                    <text x="262" y="72.6"><tspan class="t1">14.2억</tspan> · 2021년 평균</text>
+                    <text class="t2" x="262" y="89.6">거래 7건 · 최고 14.8억</text>
+                  </g>
+                </g>
+                <g class="hover-pt" tabindex="0">
+                  <rect class="hit" x="365" y="10" width="50" height="280"/>
+                  <line class="cross" x1="390" x2="390" y1="10" y2="290"/>
+                  <circle class="hdot" cx="390" cy="76.7" r="5"/>
+                  <g class="tip">
+                    <rect x="302" y="18.7" width="176" height="46" rx="6"/>
+                    <text x="312" y="37.7"><tspan class="t1">12.9억</tspan> · 2022년 평균</text>
+                    <text class="t2" x="312" y="54.7">거래 3건 · 최고 13.6억</text>
+                  </g>
+                </g>
+                <g class="hover-pt" tabindex="0">
+                  <rect class="hit" x="415" y="10" width="50" height="280"/>
+                  <line class="cross" x1="440" x2="440" y1="10" y2="290"/>
+                  <circle class="hdot" cx="440" cy="128" r="5"/>
+                  <g class="tip">
+                    <rect x="352" y="70" width="176" height="46" rx="6"/>
+                    <text x="362" y="89"><tspan class="t1">11.0억</tspan> · 2023년 평균</text>
+                    <text class="t2" x="362" y="106">거래 6건 · 최고 11.5억</text>
+                  </g>
+                </g>
+                <g class="hover-pt" tabindex="0">
+                  <rect class="hit" x="465" y="10" width="50" height="280"/>
+                  <line class="cross" x1="490" x2="490" y1="10" y2="290"/>
+                  <circle class="hdot" cx="490" cy="119.9" r="5"/>
+                  <g class="tip">
+                    <rect x="402" y="61.9" width="176" height="46" rx="6"/>
+                    <text x="412" y="80.9"><tspan class="t1">11.3억</tspan> · 2024년 평균</text>
+                    <text class="t2" x="412" y="97.9">거래 10건 · 최고 11.8억</text>
+                  </g>
+                </g>
+                <g class="hover-pt" tabindex="0">
+                  <rect class="hit" x="515" y="10" width="50" height="280"/>
+                  <line class="cross" x1="540" x2="540" y1="10" y2="290"/>
+                  <circle class="hdot" cx="540" cy="111.8" r="5"/>
+                  <g class="tip">
+                    <rect x="378" y="53.8" width="176" height="46" rx="6"/>
+                    <text x="388" y="72.8"><tspan class="t1">11.6억</tspan> · 2025년 평균</text>
+                    <text class="t2" x="388" y="89.8">거래 13건 · 최고 12.0억</text>
+                  </g>
+                </g>
+                <g class="hover-pt" tabindex="0">
+                  <rect class="hit" x="565" y="10" width="50" height="280"/>
+                  <line class="cross" x1="590" x2="590" y1="10" y2="290"/>
+                  <circle class="hdot" cx="590" cy="90.2" r="5"/>
+                  <g class="tip">
+                    <rect x="428" y="32.2" width="176" height="46" rx="6"/>
+                    <text x="438" y="51.2"><tspan class="t1">12.4억</tspan> · 2026년 평균</text>
+                    <text class="t2" x="438" y="68.2">거래 12건 · 최고 12.8억</text>
+                  </g>
+                </g>
+              </svg>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===== 유사 거래 사례 ===== -->
+        <section class="card radius" id="similar">
+          <input type="radio" name="radius" id="r100">
+          <input type="radio" name="radius" id="r200">
+          <input type="radio" name="radius" id="r500">
+          <input type="radio" name="radius" id="r1k" checked>
+          <input type="radio" name="sview" id="v-map" checked>
+          <input type="radio" name="sview" id="v-list">
+
+          <div class="card-head">
+            <div class="head-left">
+              <h2 title="같은 유형 · ±10㎡ · 준공 ±5년">유사 거래 사례</h2>
+              <div class="seg">
+                <label for="v-map">지도</label>
+                <label for="v-list">목록</label>
+              </div>
+            </div>
+            <div class="chips">
+              <label for="r100">100m</label>
+              <label for="r200">200m</label>
+              <label for="r500">500m</label>
+              <label for="r1k">1km</label>
+            </div>
+          </div>
+
+          <div class="similar-body">
+            <p class="criteria">같은 건물유형 · 유사 평형(±10㎡) · 유사 준공(±5년) · 가까운 순</p>
+            <svg class="radar" viewBox="0 0 300 300" role="img" aria-label="반경별 유사 거래 위치">
+              <circle class="ring ring-1k" cx="150" cy="150" r="140"/>
+              <circle class="ring ring-500" cx="150" cy="150" r="95"/>
+              <circle class="ring ring-200" cx="150" cy="150" r="55"/>
+              <circle class="ring" cx="150" cy="150" r="30"/>
+              <text x="150" y="117">100m</text>
+              <text x="150" y="92">200m</text>
+              <text x="150" y="52">500m</text>
+              <text x="150" y="7">1km</text>
+              <circle class="pt d100 m1" cx="172" cy="135" r="7" tabindex="0"><title>망원 그린빌 12.3억</title></circle>
+              <circle class="pt d100 m2" cx="128" cy="166" r="7" tabindex="0"><title>망원 리버팰리스 12.9억</title></circle>
+              <circle class="pt d200 m3" cx="190" cy="183" r="7" tabindex="0"><title>한강 해오름 11.8억</title></circle>
+              <circle class="pt d200 m4" cx="108" cy="125" r="7" tabindex="0"><title>망원 센트럴 12.2억</title></circle>
+              <circle class="pt d500 m5" cx="225" cy="110" r="7" tabindex="0"><title>합정 리버뷰 13.5억</title></circle>
+              <circle class="pt d500 m6" cx="95" cy="215" r="7" tabindex="0"><title>성산 숲속마을 11.2억</title></circle>
+              <circle class="pt d1k m7" cx="260" cy="200" r="7" tabindex="0"><title>서교 한빛 13.1억</title></circle>
+              <circle class="pt d1k m8" cx="45" cy="80" r="7" tabindex="0"><title>상암 월드타운 11.6억</title></circle>
+              <circle class="me m0" cx="150" cy="150" r="8" tabindex="0"><title>현재 검색 건물</title></circle>
+              <!-- 말풍선 (마우스 오버) -->
+              <g class="rtip t1">
+                <rect x="82" y="80" width="180" height="44" rx="5"/>
+                <text x="90" y="96"><tspan class="n">망원 그린빌</tspan> <tspan class="dd">80m</tspan></text>
+                <text x="90" y="114"><tspan class="p">12.3억</tspan> · 84.92㎡ · 2014년 준공</text>
+              </g>
+              <g class="rtip t2">
+                <rect x="38" y="111" width="180" height="44" rx="5"/>
+                <text x="46" y="127"><tspan class="n">망원 리버팰리스</tspan> <tspan class="dd">95m</tspan></text>
+                <text x="46" y="145"><tspan class="p">12.9억</tspan> · 82.11㎡ · 2016년 준공</text>
+              </g>
+              <g class="rtip t3">
+                <rect x="100" y="128" width="180" height="44" rx="5"/>
+                <text x="108" y="144"><tspan class="n">한강 해오름</tspan> <tspan class="dd">150m</tspan></text>
+                <text x="108" y="162"><tspan class="p">11.8억</tspan> · 84.98㎡ · 2013년 준공</text>
+              </g>
+              <g class="rtip t4">
+                <rect x="18" y="70" width="180" height="44" rx="5"/>
+                <text x="26" y="86"><tspan class="n">망원 센트럴</tspan> <tspan class="dd">190m</tspan></text>
+                <text x="26" y="104"><tspan class="p">12.2억</tspan> · 79.86㎡ · 2018년 준공</text>
+              </g>
+              <g class="rtip t5">
+                <rect x="118" y="55" width="180" height="44" rx="5"/>
+                <text x="126" y="71"><tspan class="n">합정 리버뷰</tspan> <tspan class="dd">340m</tspan></text>
+                <text x="126" y="89"><tspan class="p">13.5억</tspan> · 84.97㎡ · 2015년 준공</text>
+              </g>
+              <g class="rtip t6">
+                <rect x="5" y="160" width="180" height="44" rx="5"/>
+                <text x="13" y="176"><tspan class="n">성산 숲속마을</tspan> <tspan class="dd">420m</tspan></text>
+                <text x="13" y="194"><tspan class="p">11.2억</tspan> · 84.45㎡ · 2011년 준공</text>
+              </g>
+              <g class="rtip t7">
+                <rect x="118" y="145" width="180" height="44" rx="5"/>
+                <text x="126" y="161"><tspan class="n">서교 한빛</tspan> <tspan class="dd">720m</tspan></text>
+                <text x="126" y="179"><tspan class="p">13.1억</tspan> · 84.99㎡ · 2017년 준공</text>
+              </g>
+              <g class="rtip t8">
+                <rect x="2" y="25" width="180" height="44" rx="5"/>
+                <text x="10" y="41"><tspan class="n">상암 월드타운</tspan> <tspan class="dd">910m</tspan></text>
+                <text x="10" y="59"><tspan class="p">11.6억</tspan> · 83.20㎡ · 2012년 준공</text>
+              </g>
+              <g class="rtip t0">
+                <rect x="60" y="95" width="180" height="44" rx="5"/>
+                <text x="68" y="111"><tspan class="n">망원 하늘채</tspan> <tspan class="dd">검색 건물</tspan></text>
+                <text x="68" y="129"><tspan class="p">12.8억</tspan> · 84.97㎡ · 2015년 준공</text>
+              </g>
+            </svg>
+
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>거리</th><th>단지명</th><th>전용</th><th>준공</th><th>계약일</th><th class="r">금액</th></tr></thead>
+                <tbody class="num">
+                  <tr data-r="100"><td><span class="dist">80m</span></td><td>망원 그린빌</td><td>84.92㎡</td><td>2014</td><td>26.11.02</td><td class="r price">12.3억</td></tr>
+                  <tr data-r="100"><td><span class="dist">95m</span></td><td>망원 리버팰리스</td><td>82.11㎡</td><td>2016</td><td>26.10.12</td><td class="r price">12.9억</td></tr>
+                  <tr data-r="200"><td><span class="dist">150m</span></td><td>한강 해오름</td><td>84.98㎡</td><td>2013</td><td>26.09.30</td><td class="r price">11.8억</td></tr>
+                  <tr data-r="200"><td><span class="dist">190m</span></td><td>망원 센트럴</td><td>79.86㎡</td><td>2018</td><td>26.08.21</td><td class="r price">12.2억</td></tr>
+                  <tr data-r="500"><td><span class="dist">340m</span></td><td>합정 리버뷰</td><td>84.97㎡</td><td>2015</td><td>26.10.25</td><td class="r price">13.5억</td></tr>
+                  <tr data-r="500"><td><span class="dist">420m</span></td><td>성산 숲속마을</td><td>84.45㎡</td><td>2011</td><td>26.07.19</td><td class="r price">11.2억</td></tr>
+                  <tr data-r="1k"><td><span class="dist">720m</span></td><td>서교 한빛</td><td>84.99㎡</td><td>2017</td><td>26.11.08</td><td class="r price">13.1억</td></tr>
+                  <tr data-r="1k"><td><span class="dist">910m</span></td><td>상암 월드타운</td><td>83.20㎡</td><td>2012</td><td>26.06.03</td><td class="r price">11.6억</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===== 건물 정보 ===== -->
+        <section class="card" id="building">
+          <div class="card-head">
+            <h2>건물 정보<small>건축물대장 (건축HUB)</small></h2>
+            <div class="selects">
+              <select aria-label="동"><option>102동</option><option>101동</option><option>103동</option><option>104동</option><option>105동</option></select>
+              <select aria-label="호"><option>1402호</option><option>1401호</option><option>1403호</option></select>
+            </div>
+          </div>
+          <div class="card-body">
+            <!-- 건축HUB 건축물대장 API: 표제부(getBrTitleInfo) · 층별개요(getBrFlrOulnInfo) · 전유공용면적(getBrExposPubuseAreaInfo) -->
+            <!-- 위반건축물: 지자체 위반건축물 현황 파일 → 자체 DB 적재(기준일 표시) -->
+            <dl class="info-grid">
+              <div><dt>주용도</dt><dd>공동주택 <small>아파트</small></dd></div>
+              <div><dt>대장 구분</dt><dd>집합 <small>표제부·전유부</small></dd></div>
+              <div><dt>사용승인일 · 11년차</dt><dd class="num">2015.06.30</dd></div>
+              <div><dt>층수 · 지상20/지하2</dt><dd class="num">14층</dd></div>
+              <div><dt>건축면적</dt><dd class="num">3,205㎡</dd></div>
+              <div><dt>연면적</dt><dd class="num">52,310㎡</dd></div>
+              <div><dt>건폐율 · 용적률</dt><dd class="num">17.4% · 198.6%</dd></div>
+              <div><dt>층별 용도</dt><dd>1~20층 공동주택</dd></div>
+              <div><dt>구조</dt><dd>철근콘크리트</dd></div>
+              <div><dt>주차대수</dt><dd class="num">780대 <small>1.25/세대</small></dd></div>
+              <div><dt>오수처리</dt><dd>공공하수처리</dd></div>
+              <div><dt>위반건축물 · 26.09</dt><dd><span class="tag green">해당 없음</span></dd></div>
+            </dl>
+            <div class="verify">
+              <span>⚠ <b>소유자 · 변동이력</b>은 공개 API로 제공되지 않아요. 계약 전 대장·등기부를 발급해 확인하세요.</span>
+              <a class="btn sm" href="https://cloud.eais.go.kr/" target="_blank" rel="noopener noreferrer">건축물대장 발급 ↗</a>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===== 토지 정보 ===== -->
+        <section class="card" id="land">
+          <div class="card-head">
+            <h2>토지 정보<small>토지이용계획 · 토지대장</small></h2>
+            <a class="btn sm" href="https://www.eum.go.kr/" target="_blank" rel="noopener noreferrer">토지이용계획 열람 ↗</a>
+          </div>
+          <div class="card-body">
+            <dl class="info-grid c3">
+              <div><dt>지목</dt><dd>대</dd></div>
+              <div><dt>용도지역</dt><dd>제2종 일반주거</dd></div>
+              <div><dt>대지면적</dt><dd class="num">18,420㎡</dd></div>
+              <div><dt>건폐율</dt><dd class="num">60% <small>이하</small></dd></div>
+              <div><dt>용적률</dt><dd class="num">200% <small>조례</small></dd></div>
+              <div><dt>공시지가</dt><dd class="num">812만<small>/㎡</small></dd></div>
+            </dl>
+            <ul class="check-list">
+              <li><span>보전지구 등급</span><span class="tag green">해당 없음</span></li>
+              <li><span>토지거래허가</span><span class="tag green">해당 없음</span></li>
+              <li><span>도로 접합</span><span class="tag">중로2류 접함</span></li>
+              <li><span>하수처리</span><span class="tag">공공하수처리</span></li>
+            </ul>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <!-- ===== AI 채팅 ===== -->
+    <aside class="chat" aria-label="AI 채팅">
+      <div class="chat-head">
+        <div class="avatar">AI</div>
+        <div>
+          <b>AI</b>
+          <span>이 주소의 대시보드 데이터를 바탕으로 답변해요</span>
+        </div>
+      </div>
+      <div class="chat-context">📍 서울 마포구 망원동 412-3 · 망원 하늘채 84㎡ 기준</div>
+
+      <div class="messages">
+        <div class="msg ai">안녕하세요! 이 주소의 실거래가, 유사 거래, 건물·토지 정보를 분석해 드릴게요. 궁금한 점을 물어보세요.</div>
+        <div class="msg user">12.8억이면 적정한 가격이야?</div>
+        <div class="msg ai">
+          대시보드 기준으로 정리하면:
+          <ul>
+            <li>최근 1년 매매가가 <b>11.2억 → 12.8억</b>(+14.3%)으로 꾸준히 올랐어요.</li>
+            <li>반경 1km 유사 거래 평균은 <b>12.3억</b>이라, 시세보다 약 4% 높은 수준이에요.</li>
+            <li>토지거래허가구역 <b>해당 없음</b>. 위반건축물 여부는 <b>건축물대장 발급</b>으로 확인이 필요해요.</li>
+          </ul>
+          다만 근저당·가압류는 <b>등기사항증명서</b>로 계약 당일 꼭 확인하세요.
+          <span class="src">근거: 실거래가 · 유사 거래 사례 · 건물/토지 정보</span>
+        </div>
+        <div class="msg user">이 땅에 다시 지으면 몇 층까지 가능해?</div>
+        <div class="msg ai typing" aria-label="답변 작성 중"><i></i><i></i><i></i></div>
+      </div>
+
+      <div class="suggests">
+        <button type="button">주변 시세와 비교</button>
+        <button type="button">등기부 확인 포인트</button>
+        <button type="button">건축 가능 규모</button>
+      </div>
+      <form class="chat-input" action="#" onsubmit="return false">
+        <textarea placeholder="이 주소에 대해 물어보세요" aria-label="메시지 입력"></textarea>
+        <button type="submit" aria-label="보내기">↑</button>
+      </form>
+    </aside>
+  </div>
+</body>
+</html>

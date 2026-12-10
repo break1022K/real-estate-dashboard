@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>부동산 대시보드 - 주소 검색</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="hero">
+    <h1>주소 하나로 <em>시세·건물·토지</em>를 한눈에</h1>
+    <p class="sub">도로명주소, 지번주소, 임야(산) 번지 모두 검색할 수 있어요</p>
+
+    <form class="search-card" action="dashboard.html" method="get">
+      <!-- 주소 유형 -->
+      <div class="addr-type" role="radiogroup" aria-label="주소 유형">
+        <input type="radio" name="type" id="type-auto" value="auto" checked>
+        <label for="type-auto">자동 인식</label>
+        <input type="radio" name="type" id="type-road" value="road">
+        <label for="type-road">도로명주소</label>
+        <input type="radio" name="type" id="type-jibun" value="jibun">
+        <label for="type-jibun">지번(구주소)</label>
+        <input type="radio" name="type" id="type-mountain" value="mountain">
+        <label for="type-mountain">토지(산 번지)</label>
+      </div>
+
+      <div class="search-box">
+        <input type="search" name="q" placeholder="예) 테헤란로 152 / 역삼동 737 / 산-123-10" required autofocus>
+        <button type="submit">검색</button>
+      </div>
+
+      <div class="examples">
+        <div class="example"><b>도로명주소</b><span>서울 강남구 테헤란로 152</span></div>
+        <div class="example"><b>지번(구주소)</b><span>서울 강남구 역삼동 737</span></div>
+        <div class="example"><b>토지(산 번지)</b><span>경기 양평군 서종면 산-123-10</span></div>
+      </div>
+
+      <div class="recent">
+        최근 검색
+        <a href="dashboard.html?q=서울 강남구 테헤란로 152">테헤란로 152</a>
+        <a href="dashboard.html?q=서울 마포구 망원동 412-3">망원동 412-3</a>
+        <a href="dashboard.html?q=경기 양평군 서종면 산-123-10">서종면 산-123-10</a>
+      </div>
+    </form>
+
+    <section class="feature-list">
+      <div class="feature"><div class="ico">📈</div><b>실거래가</b><p>매매 거래 · 시세 추이</p></div>
+      <div class="feature"><div class="ico">📍</div><b>유사 거래 사례</b><p>100m ~ 1km 반경</p></div>
+      <div class="feature"><div class="ico">🏢</div><b>건물 정보</b><p>면적 · 층 · 주차 · 승강기</p></div>
+      <div class="feature"><div class="ico">🗺️</div><b>토지 정보</b><p>지목 · 용도지역 · 규제</p></div>
+    </section>
+  </main>
+</body>
+</html>
